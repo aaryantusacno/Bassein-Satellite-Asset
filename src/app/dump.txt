@@ -1,0 +1,191 @@
+
+
+=== STEP 73 ===
+Instruction: "Change text-[#f8fafc] and text-[#f8fafc]/60 to text-white in InfoButton and QuickButton"
+
+
+=== STEP 88 ===
+Instruction: "Replace 'text-white' with 'text-[#ffffff]' for icons and text in QuickButton and InfoButton so they stay white in light theme."
+
+
+=== STEP 124 ===
+Instruction: "Add currentView state. Make marquee stop on hover. Make 'Monthly Production Plan' and 'Message from ED-Asset Manager...' clickable. Render the message page and production page conditionally based on currentView state."
+
+
+=== STEP 140 ===
+Instruction: "Add marquee-container class and CSS rule to pause animation on hover."
+
+--- Target ---
+        {/* Running Announcement Bar */}
+        <div className="bg-white/10 backdrop-blur-[18px] border-b border-white/20 text-blue-100 font-medium py-2 overflow-hidden shadow-[0_4px_16px_rgba(0,0,0,0.1)] hover:[&>div]:[animation-play-state:paused]">
+--- Replacement ---
+        {/* Running Announcement Bar */}
+        <div className="marquee-container bg-white/10 backdrop-blur-[18px] border-b border-white/20 text-blue-100 font-medium py-2 overflow-hidden shadow-[0_4px_16px_rgba(0,0,0,0.1)]">
+
+--- Target ---
+        .animate-marquee {
+          animation: marquee 30s linear infinite;
+        }
+--- Replacement ---
+        .animate-marquee {
+          animation: marquee 30s linear infinite;
+        }
+        .marquee-container:hover .animate-marquee {
+          animation-play-state: paused;
+        }
+
+
+=== STEP 146 ===
+Instruction: "Replace text-white with text-[#ffffff] in the Back to Dashboard button"
+
+--- Target ---
+"                  <button onClick={() => setCurrentView('dashboard')} className=\"px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition-colors font-medium shadow-md flex items-center gap-2\">"
+--- Replacement ---
+"                  <button onClick={() => setCurrentView('dashboard')} className=\"px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-[#ffffff] rounded-xl transition-colors font-medium shadow-md flex items-center gap-2\">"
+
+
+=== STEP 188 ===
+Instruction: "Add the requested button to the update data array."
+
+--- Target ---
+"                  { label: 'Upload Organogram ST' },\n                  { label: 'Upload Monthly Production Plan' },\n                  { label: 'Upload Reports and Manuals' },"
+--- Replacement ---
+"                  { label: 'Upload Organogram ST' },\n                  { label: 'Upload Monthly Production Plan' },\n                  { label: 'Message from ED-Asset Manager' },\n                  { label: 'Upload Reports and Manuals' },"
+
+
+=== STEP 194 ===
+Instruction: "Change 'Message from ED-Asset Manager' to 'Upload Message from ED-Asset Manager'"
+
+--- Target ---
+"                  { label: 'Upload Organogram ST' },\n                  { label: 'Upload Monthly Production Plan' },\n                  { label: 'Message from ED-Asset Manager' },\n                  { label: 'Upload Reports and Manuals' },"
+--- Replacement ---
+"                  { label: 'Upload Organogram ST' },\n                  { label: 'Upload Monthly Production Plan' },\n                  { label: 'Upload Message from ED-Asset Manager' },\n                  { label: 'Upload Reports and Manuals' },"
+
+
+=== STEP 315 ===
+Instruction: "Update App.tsx to fetch text from the backend"
+
+
+=== STEP 337 ===
+Instruction: "Remove static text from message view"
+
+--- Target ---
+"               <div className=\"bg-white p-10 rounded-2xl shadow-inner flex-1 overflow-y-auto text-left text-slate-800 text-lg leading-relaxed whitespace-pre-wrap border border-slate-200\">\n                 {edMessageContent || `Dear Team,\n\nI’d like to take a moment to highlight some of the significant efforts and achievements from the past few days:\nØ  Revival of oil producer E-1 at the D-1 Field\nØ  Restoration of the C24 – NQG line\nØ  Successful diversion of BE wells from BPB to BPA\nØ  Swift action taken on the NTP line leakage\nØ  Fire Safety Week drive led by the HSE Section – commendable initiative\nØ  Revival of key maintenance equipment\nØ  Installation of DUDP Drill Deck Jackets at all four locations – an excellent job by SST, ST, and the Project Group. This achievement was also appreciated by both the Chairman and Director.\nØ  Crane availability remains a concern, but it's encouraging to see HM leading the tender process for “Hiring of Cranes on Call-out Basis.”\nØ  SAM – D1 team is actively working on installing Cable Deployed ESPs this month.\n\nOperational Updates\n\n1.     Production Levels:\nThe B&S Asset was operating around 24.7 MMSCMD prior to the C24 line leakage and the Hazira colour condensate issue. With IMR having completed their task, the Tapti team has resumed gas production from both the C26 and B12-1 platforms. Let’s focus on restoring production levels to previous benchmarks.\nv  Tapti team, please drive this effort proactively.\nv  Team PMAG, conduct a decline analysis and share findings with all area teams, highlighting specific shortfalls.\nv  SSM and SM, please formulate an actionable plan for both short- and long-term revival of wells B12-15#5 and B12-13#4 and any future wells likely to be impacted.\n\n2.     Inventory Reporting:\nHPO has implemented a new system for inventory reporting, being coordinated by Vivek. Everyone is requested to ensure MIT and MAS compliance in their respective areas.\n\n3.      Revival of Non-Flowing Wells:\nWe need ren
+<truncated 1384 bytes>
+--- Replacement ---
+"               <div className=\"bg-white p-10 rounded-2xl shadow-inner flex-1 overflow-y-auto text-left text-slate-800 text-lg leading-relaxed whitespace-pre-wrap border border-slate-200\">\n                 {edMessageContent ? edMessageContent : \"Loading message or no message available...\"}\n               </div>"
+
+
+=== STEP 398 ===
+Instruction: "Update App.tsx to use an iframe for ED message"
+
+
+=== STEP 407 ===
+Instruction: "Expand message view container"
+
+--- Target ---
+        {/* Main Content Area */}
+        {currentView === 'message' ? (
+          <main className="w-full px-8 py-8 flex-1 flex flex-col max-w-[1920px] mx-auto">
+             <div className="bg-blue-50 w-full h-full rounded-3xl p-8 flex flex-col shadow-2xl border border-blue-200">
+--- Replacement ---
+        {/* Main Content Area */}
+        {currentView === 'message' ? (
+          <main className="w-full px-4 py-4 flex-1 flex flex-col max-w-[100%] mx-auto min-h-[85vh]">
+             <div className="bg-blue-50 w-full flex-1 rounded-2xl p-4 flex flex-col shadow-2xl border border-blue-200">
+
+--- Target ---
+               <div className="bg-white p-4 rounded-2xl shadow-inner flex-1 overflow-hidden text-left border border-slate-200 relative flex flex-col">
+--- Replacement ---
+               <div className="bg-white p-2 rounded-2xl shadow-inner flex-1 overflow-hidden text-left border border-slate-200 relative flex flex-col min-h-[75vh]">
+
+
+=== STEP 413 ===
+Instruction: "Fix iframe size"
+
+--- Target ---
+               <div className="bg-white p-2 rounded-2xl shadow-inner flex-1 overflow-hidden text-left border border-slate-200 relative flex flex-col min-h-[75vh]">
+                 {edMessagePath ? (
+                   <iframe 
+                     src={`http://localhost:5000${edMessagePath}`} 
+                     className="w-full h-full border-none rounded-xl" 
+                     title="ED Message" 
+                   />
+                 ) : (
+--- Replacement ---
+               <div className="bg-white p-2 rounded-2xl shadow-inner flex-1 overflow-hidden text-left border border-slate-200 relative flex flex-col h-full min-h-[80vh]">
+                 {edMessagePath ? (
+                   <iframe 
+                     src={`http://localhost:5000${edMessagePath}${edMessagePath.toLowerCase().endsWith('.pdf') ? '#view=FitH' : ''}`} 
+                     className="w-full flex-1 h-full min-h-[80vh] border-none rounded-xl" 
+                     title="ED Message" 
+                   />
+                 ) : (
+
+
+=== STEP 419 ===
+Instruction: "Add `#toolbar=0` to the PDF URL to disable the built-in browser tools like annotation, download, and print."
+
+--- Target ---
+               <div className="bg-white p-2 rounded-2xl shadow-inner flex-1 overflow-hidden text-left border border-slate-200 relative flex flex-col h-full min-h-[80vh]">
+                 {edMessagePath ? (
+                   <iframe 
+                     src={`http://localhost:5000${edMessagePath}${edMessagePath.toLowerCase().endsWith('.pdf') ? '#view=FitH' : ''}`} 
+                     className="w-full flex-1 h-full min-h-[80vh] border-none rounded-xl" 
+                     title="ED Message" 
+                   />
+--- Replacement ---
+               <div className="bg-white p-2 rounded-2xl shadow-inner flex-1 overflow-hidden text-left border border-slate-200 relative flex flex-col h-full min-h-[80vh] pointer-events-auto">
+                 {edMessagePath ? (
+                   <iframe 
+                     src={`http://localhost:5000${edMessagePath}${edMessagePath.toLowerCase().endsWith('.pdf') ? '#toolbar=0&navpanes=0&view=FitH' : ''}`} 
+                     className="w-full flex-1 h-full min-h-[80vh] border-none rounded-xl" 
+                     title="ED Message" 
+                   />
+
+
+=== STEP 479 ===
+Instruction: "Update App.tsx"
+
+
+=== STEP 497 ===
+Instruction: "Remove unused variables from App.tsx"
+
+
+=== STEP 509 ===
+Instruction: "Clean up broken function definitions"
+
+--- Target ---
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    return { firstDay, daysInMonth };
+  };
+
+  const handlePrevMonth = () => {
+    setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1));
+  };
+
+  const handleNextMonth = () => {
+    setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1));
+  };
+
+  const handlePrevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const handleNextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  };
+
+  const handlePrevOfficer = () => {
+    setSeniorOfficerSlide((prev) => (prev - 1 + seniorOfficers.length) % seniorOfficers.length);
+  };
+
+  const handleNextOfficer = () => {
+    setSeniorOfficerSlide((prev) => (prev + 1) % seniorOfficers.length);
+  };
+
+
+
+
+--- Replacement ---
+

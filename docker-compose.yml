@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  express_backend:
+    build: ./express-server
+    container_name: dashboard_express
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./express-server/uploads:/app/uploads
+    environment:
+      DB_USER: postgres
+      DB_PASS: postgres
+      DB_HOST: postgres1
+      DB_PORT: 5432
+      DB_NAME: ongc1
+      JWT_SECRET: supersecretjwtkey
+    networks:
+      - default_postgres-network
+
+networks:
+  default_postgres-network:
+    external: true

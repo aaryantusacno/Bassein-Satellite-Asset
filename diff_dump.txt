@@ -1,0 +1,63 @@
+Created At: 2026-06-15T09:56:04Z
+Completed At: 2026-06-15T09:57:53Z
+The following changes were made by the multi_replace_file_content tool to: c:\Users\dell\Downloads\Front End Interface Design (4) - Copy\src\app\App.tsx. If relevant, proactively run terminal commands to execute this code for the USER. Don't ask for permission.
+[diff_block_start]
+@@ -274,513 +274,717 @@
+             <DropdownNav
+               label="Departments"
+               items={['Production', 'Engineering', 'Finance', 'HR', 'Safety']}
+-            />
+-            <DropdownNav
+-              label="Platforms"
+-              items={['Platform A', 'Platform B', 'Platform C', 'Satellite']}
+-            />
+-            <DropdownNav
+-              label="Important Links"
+-              items={['Company Portal', 'Safety Guidelines', 'Policies', 'Downloads']}
+-            />
+-            <NavItem label="Telephone Directory" />
+-            
+-            {/* Clock */}
+-            <div className="ml-2 px-3 py-1.5 bg-white/10 rounded-xl border border-white/10 text-white font-mono text-sm shadow-[0_4px_12px_rgba(0,0,0,0.1)] backdrop-blur-md flex items-center justify-center min-w-[80px]">
+-              {currentTime.toLocaleTimeString()}
+-            </div>
+-
+-            {/* Theme Toggle */}
+-            <button 
+-              onClick={() => setIsLightMode(!isLightMode)} 
+-              className="ml-1 p-1.5 bg-white/20 hover:bg-white/30 text-white rounded-xl border border-white/10 transition-colors duration-200 shadow-[0_4px_12px_rgba(0,0,0,0.1)] backdrop-blur-md"
+-              aria-label="Toggle Theme"
+-            >
+-              {isLightMode ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+-            </button>
+-
+-            {adminUser ? (
+-              <div className="flex items-center gap-1 ml-1">
+-                <button onClick={() => setIsUpdateMode(true)} className="px-3 py-1.5 bg-white/20 hover:bg-white/30 text-white rounded-xl border border-white/10 transition-colors duration-200 flex items
+<truncated 45283 bytes>
+r gap-2 justify-end flex-1 flex-wrap lg:flex-nowrap">
++            <NavItem label="Home" />
++            <DropdownNav
++              label="Organograms"
++              items={['Executive', 'Operations', 'Technical', 'Administration']}
++            />
++            <NavItem label="Projects & Reports" />
++            <NavItem label="NTA-PS" />
++            <DropdownNav
++              label="Departments"
++              items={['Production', 'Engineering', 'Finance', 'HR', 'Safety']}
++            />
++            <DropdownNav
++              label="Platforms"
++              items={['Platform A', 'Platform B', 'Platform C', 'Satellite']}
++            />
++            <DropdownNav
++              label="Important Links"
++              items={[
++                { label: 'IRR', url: 'http://10.208.188.44:8080/irr/IRRHome.php' },
++                { label: 'Disha', url: 'https://keycloak.ongc.co.in/realms/ongcrealm/login-actions/authenticate?client_id=https%3A%2F%2Fdisha-cpconsole.ongc.co.in%2Fibm%2Fsaml20%2FdefaultSP&tab_id=Fs1nhEBfEpk' },
++                { label: 'EnerGPT', url: 'https://energpt.ongc.co.in/auth?redirect=%2F' },
++                { label: 'Webice', url: 'https://icesso.ongc.co.in/saml2/idp/sso?SAMLRequest=fZFRa4MwEMe%2FiqTPJjE6q0GFsjIobKOsYw97S2NsA5q4XMTt2y91g%2FWle7mHu9%2FB%2F3dXbSZ%2FNi%2FqY1Lgo20o2givranR2fsROCFaKgCLrTlJLC3WhoAYekZ0O5IwQNFuW6MDLbo0V8d1vGasjLNjUcZFykS8LtusbfMiz7MkoACT2hnwwvgaMcrymOZxcvdKS54VPClxkabvKHpTDpYQDFMUfQ69gRpNznArQAM3YlDAveSHzdMjDwwfnfVW2v4X5gbY%2FwsCQLmL6N9G9uMclOd5xnOKrTsRRmlCaEYCpIxc%2FdHpDZoSWl7oFvRphZoqJOGLtmtmdQzHjA77ilx1q%2BcQbrfd217Lr2jT93a%2Bd0p4VaNO9KBQ9GDdIPxtnwQnS0e3cbegfDIwKqk7rVpEmopcf7n5Bg%3D%3D&RelayState=oucfkkfkcrwf&SigAlg=http%3A%2F%2Fwww.w3.org%2F2000%2F09%2Fxmldsig%23rsa-sha1&Signature=cp5viCxvl03RutLAShkTVhQOJTc8lrWuUMHVvSmgwhkoBLHK7P7RoGLE1mEOTS6VhhR7w4Za9je7sLIzGWkzmhmGMBRLr2H4DPFV%2FHfOsuR4zbGkReIdpQJw
+<truncated 49932 bytes>
+
+NOTE: The output was truncated because it was too long. Use a more targeted query or a smaller range to get the information you need.

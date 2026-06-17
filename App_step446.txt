@@ -1,0 +1,49 @@
+Created At: 2026-06-11T06:22:51Z
+Completed At: 2026-06-11T06:22:52Z
+File Path: `file:///c:/Users/dell/Downloads/Front%20End%20Interface%20Design%20%284%29%20-%20Copy/src/app/App.tsx`
+Total Lines: 1489
+Total Bytes: 87313
+Showing lines 110 to 150
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+110:               {isSubmitting ? 'Uploading...' : 'Submit'}
+111:             </button>
+112:           </div>
+113:         </form>
+114:       </div>
+115:     </div>
+116:   );
+117: }
+118: 
+119: export default function App() {
+120:   const [currentSlide, setCurrentSlide] = useState(0);
+121:   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+122:   const [seniorOfficerSlide, setSeniorOfficerSlide] = useState(0);
+123:   const [technicalSlide, setTechnicalSlide] = useState(0);
+124:   const [gallerySlide, setGallerySlide] = useState(0);
+125:   const [currentMonth, setCurrentMonth] = useState(new Date());
+126:   const [currentTime, setCurrentTime] = useState(new Date());
+127: 
+128:   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+129:   const [lightboxGroup, setLightboxGroup] = useState<string[] | null>(null);
+130:   const [lightboxIndex, setLightboxIndex] = useState(0);
+131:   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+132:   const [searchQuery, setSearchQuery] = useState('');
+133:   const [chartRange, setChartRange] = useState('7D');
+134:   const [isLightMode, setIsLightMode] = useState(true);
+135:   const [isUpdateMode, setIsUpdateMode] = useState(false);
+136:   const [activeUpdateForm, setActiveUpdateForm] = useState<string | null>(null);
+137:   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+138:   const [cpfInput, setCpfInput] = useState('');
+139:   const [passwordInput, setPasswordInput] = useState('');
+140:   const [loginError, setLoginError] = useState('');
+141:   const [adminUser, setAdminUser] = useState<{ name: string, cpf: string } | null>(null);
+142: 
+143:   const handleLogin = async () => {
+144:     try {
+145:       const data = await api.login(cpfInput, passwordInput);
+146:       setAdminUser({ name: data.username, cpf: cpfInput });
+147:       setIsLoginModalOpen(false);
+148:       setLoginError('');
+149:       setCpfInput('');
+150:       setPasswordInput('');
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
